@@ -6,9 +6,9 @@
 
 Unitree Network Tool is a Windows desktop application independently developed by JazzZhou for configuring robot connection parameters and managing Wi-Fi on supported devices. The software is permanently free and is distributed as a single-file EXE, with no Python installation required.
 
-> **Current version: v2.2.0**
+> **Current version: v2.2.1**
 >
-> **Supported robots: G1 series, H2 series, R1 series**
+> **Supported robots: G1 Series, H2 Series, R1 Series**
 
 ## Highlights
 
@@ -23,13 +23,13 @@ Unitree Network Tool is a Windows desktop application independently developed by
 
 | Series | Models | Notes |
 |---|---|---|
-| G1 series | G1 / G1+ / G1D / G1E | SSH connection and applicable Wi-Fi configuration; PC4 hotspot management is offered only when compatibility is clearly confirmed by detection |
-| H2 series | H2 / H2D | Selectable PC2, optional PC3 or optional PC4; supports `192.168.123.x` and `192.168.124.x` network segments |
-| R1 series | R1 / R1D | Uses the G1 series connection preset; connection parameters can be edited manually |
+| G1 Series | G1 / G1+ / G1D / G1E | SSH connection and applicable Wi-Fi configuration; PC4 hotspot management is offered only when compatibility is clearly confirmed by detection |
+| H2 Series | H2 / H2D | Selectable PC2, optional PC3 or optional PC4; supports `192.168.123.x` and `192.168.124.x` network segments |
+| R1 Series | R1 / R1D | Uses the G1 Series connection preset; connection parameters can be edited manually |
 
 H2 defaults to PC2. The default PC2 password is `Unitree0408`, with an in-app shortcut for the early password `Unitree#24226`. PC3 and PC4 are optional units — confirm that they are actually installed and verify the parameters before connecting. For all robots, the SSH address, username and password can be edited manually; the software never tries passwords in rotation automatically.
 
-**PC4 hotspot management applies only to G1 series environments whose compatibility is clearly confirmed by detection; it is not enabled by default for H2 or R1 just because the device has a PC4.** G1 PC1 is not supported by this tool. Robot firmware and network configurations may vary; rely on the software's detection results and the actual device.
+**PC4 hotspot management applies only to G1 Series environments whose compatibility is clearly confirmed by detection; it is not enabled by default for H2 or R1 just because the device has a PC4.** G1 PC1 is not supported by this tool. Robot firmware and network configurations may vary; rely on the software's detection results and the actual device.
 
 ## Download & Run
 
@@ -40,7 +40,7 @@ H2 defaults to PC2. The default PC2 password is `Unitree0408`, with an in-app sh
 
 Both channels publish exactly the same versions. The Gitee repository and its attachments are synced automatically from GitHub after each Release is published, and the attachments are SHA256-verified to match GitHub; if one channel is unreachable, simply use the other. For previous versions, visit the [Releases page](https://github.com/27daiwu/unitree-network-tool/releases) of either channel.
 
-v2.2.0 file name: `Unitree-Network-Tool-v2.2.0.exe`
+v2.2.1 file name: `Unitree-Network-Tool-v2.2.1.exe`
 
 1. Download the EXE from Releases.
 2. Close any older version that is still running.
@@ -58,6 +58,16 @@ No installation or Python environment is required. This repository only distribu
 Changing the robot's network may affect Wi-Fi or remote access. PC4 hotspot operations first check the wireless state and the SSH management link and require confirmation; no change is made when compatibility cannot be clearly determined. SSH credentials and readable saved Wi-Fi passwords are displayed in plain text in the UI — use the software only in trusted environments, and never disclose them or post them to Issues.
 
 ## Changelog
+
+### v2.2.1 — 2026-12-15
+
+- Unified the scan flow for first entry to the Wi-Fi page and manual refresh. NetworkManager's `LastScan` is preferred to prove scan completion; older releases use bounded polling, and an already-running scan is waited for instead of re-requested.
+- During a scan the previous list stays on screen and is replaced only after completion; a timeout never labels the old cache as the latest result and never blocks the UI.
+- PC4 detection now separates the current Wi-Fi / hotspot mode, AP and STA support, and concurrent AP+STA capability. A normally running PC4 such as `rtl8852bu` without combination details is no longer reported as abnormal; unknown concurrency is logged only.
+- A connected STA now shows “PC4: Wi-Fi Mode”; mutually exclusive hotspot / Wi-Fi switching continues to follow the actual mode and profile state.
+- Series display names are now G1 Series, H2 Series and R1 Series (Chinese G1 系列 / H2 系列 / R1 系列); internal model ids and default SSH parameters remain compatible.
+- Fixed Wi-Fi bands showing “unknown” due to frequency parsing, with a channel-based fallback.
+- Corrected network overview section failure counts so backend logs and the UI agree.
 
 ### v2.2.0 — 2026-11-25
 
